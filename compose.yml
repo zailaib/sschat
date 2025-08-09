@@ -35,8 +35,8 @@ services:
             #CONDUIT_MAX_CONCURRENT_REQUESTS: 100
             CONDUIT_ADDRESS: 0.0.0.0
             CONDUIT_CONFIG: '' # Ignore this
-            CONDUIT_P2P_ENABLED: 'true'
-            CONDUIT_P2P_PORT: '6168'
+            #CONDUIT_P2P_ENABLED: 'false'
+            #CONDUIT_P2P_PORT: '6168'
         ports:
             - "6167:6167"
             - "6168:6168"

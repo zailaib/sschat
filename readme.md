@@ -122,6 +122,14 @@ curl -X GET "http://localhost:6167/_matrix/client/versions"
 
 ### **2. P2P模式部署 (已启用)**
 #### **(1) 通过compose.yml启用**
+#### **(2) 端口验证方法**
+```bash
+# 验证P2P端口6168是否开放
+nc -zv localhost 6168 || telnet localhost 6168
+
+# 查看P2P服务日志
+podman logs sschat_homeserver_1 | grep -i p2p
+```
 在`homeserver`服务的`environment`部分添加：
 ```yaml
 CONDUIT_P2P_ENABLED: 'true'  # P2P模式已启用

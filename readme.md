@@ -200,4 +200,9 @@ podman-compose down
 podman-compose logs -f
 ```
 
+```
+linjie@fedora ~/w/sschat (master)> 
+podman-compose -f compose.yml down && podman-compose -f compose.yml up -d
+```
+
 通过以上步骤，你的 **Conduit Matrix 服务器** 已可在本地运行。如需扩展功能（如用户注册审核、性能监控），可进一步调整配置！

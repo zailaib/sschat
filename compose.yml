@@ -37,6 +37,9 @@ services:
             CONDUIT_CONFIG: '' # Ignore this
             CONDUIT_P2P_ENABLED: 'true'
             CONDUIT_P2P_PORT: '6168'
+        ports:
+            - "6167:6167"
+            - "6168:6168"
 
     # We need some way to server the client and server .well-known json. The simplest way is to use a nginx container
     # to serve those two as static files. If you want to use a different way, delete or comment the below service, here

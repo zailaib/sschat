@@ -1,0 +1,50 @@
+### 1. Check server status
+GET http://localhost:6167/_matrix/client/versions
+
+### 2. Register a user
+
+# @name regUser
+POST http://localhost:6167/_matrix/client/r0/register
+Content-Type: application/json
+
+{
+  "username": "user1",
+  "password": "testpass",
+  "auth": { "type": "m.login.dummy" }
+}
+
+### 3. Login and get token
+
+# @name getToken
+POST http://localhost:6167/_matrix/client/r0/login
+Content-Type: application/json
+
+{
+  "type": "m.login.password",
+  "user": "@testuser:localhost",
+  "password": "testpass"
+}
+
+
+### 4. Create a room
+@access_token = {{getToken.response.body.$.access_token}}
+# @name createRoom
+POST http://localhost:6167/_matrix/client/r0/createRoom
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "name": "Test Room"
+}
+
+### 5. Send a message
+
+@room_id = {{createRoom.response.body.$.room_id}}
+PUT http://localhost:6167/_matrix/client/r0/rooms/{{room_id}}/send/m.room.message/m1
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "msgtype": "m.text",
+  "body": "Hello Matrix!"
+}

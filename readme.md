@@ -105,9 +105,12 @@ EOF
 ---
 
 ### **4. 客户端连接测试**
-#### **(1) Element 客户端配置**
+#### **(1) Web客户端访问**
+直接访问: `https://your.domain.com:8443`
+
+#### **(2) 桌面客户端配置**
 1. 下载 [Element](https://element.io/)  
-2. 设置 → 高级 → 自定义 Homeserver URL 输入 `https://your.domain.com:8443`  
+2. 设置 → 高级 → 自定义 Homeserver URL 输入 `https://your.domain.com:8443`
 
 #### **(2) 命令行验证**
 ```bash

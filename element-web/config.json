@@ -1,0 +1,26 @@
+{
+    "default_server_config": {
+        "m.homeserver": {
+            "base_url": "https://sschat_nginx_1:8443/_matrix",
+            "server_name": "localhost"
+        }
+    },
+    "brand": "Element",
+    "disable_custom_urls": false,
+    "disable_guests": false,
+    "disable_login_language_selector": false,
+    "disable_3pid_login": false,
+    "features": {
+        "feature_pinning": "labs",
+        "feature_custom_status": "labs",
+        "feature_custom_tags": "labs"
+    },
+    "defaultCountryCode": "CN",
+    "showLabsSettings": true,
+    "default_federate": true,
+    "roomDirectory": {
+        "servers": [
+            "matrix.org"
+        ]
+    }
+}

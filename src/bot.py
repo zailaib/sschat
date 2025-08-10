@@ -2,7 +2,8 @@ import asyncio
 import json
 import os
 from nio.api import Api
-from nio import AsyncClient, InviteEvent
+
+from nio import AsyncClient, InviteEvent, RoomMessageText
 
 
 async def on_invite(room, event):
@@ -17,12 +18,17 @@ async def on_invite(room, event):
     )
     join_response = await resp.json()
     print(f"手动join响应: {join_response}")
-    await client.sync(timeout=30000, full_state=True)  # Wait for sync to complete
+    await client.sync(timeout=30000, full_state=True)
 
+async def on_message(room, event):
+    """处理收到的消息"""
+    if event.sender == client.user_id:  # 忽略自己发送的消息
+        return
+    
+    print(f"收到来自 {event.sender} 的消息: {event.body}")
+    
 async def run():
     global client
-    # 检查olm是否安装
-    # 确保存储目录存在
     store_path = "./store"
     os.makedirs(store_path, exist_ok=True)
 
@@ -36,10 +42,9 @@ async def run():
     login_response = await client.login("dsbotKK#12")
     print(f"登录响应: {login_response}")
 
-    client.load_store()
-    await client.keys_upload()
     client.add_event_callback(on_invite, InviteEvent)
-    print("等待邀请...")
+    client.add_event_callback(on_message, RoomMessageText)
+    print("等待消息...")
     await client.sync_forever()
 
 

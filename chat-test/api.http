@@ -8,8 +8,8 @@ POST http://localhost:6167/_matrix/client/r0/register
 Content-Type: application/json
 
 {
-  "username": "user1",
-  "password": "testpass",
+  "username": "deepseek-bot",
+  "password": "dsbotKK#12",
   "auth": { "type": "m.login.dummy" }
 }
 
